@@ -123,7 +123,7 @@ Settings are environment variables written in front of a script.
 | Variable | Values | Default |
 |---|---|---|
 | `MODE` | `original`, `amino_prior` | `original` |
-| `AMINO_MODEL` | `pdb` (trained on crystallographic waters), `md` (trained on MD hydration data) | `pdb` |
+| `AMINO_MODEL` | `md` (trained on MD hydration data) | `md` |
 | `DATA_ROOT` | prepared dataset | `data/` |
 | `OUT_ROOT` | checkpoints, predictions, metrics | `outputs/` |
 | `DEVICE` | `cuda`, `cpu` | `cuda` |
