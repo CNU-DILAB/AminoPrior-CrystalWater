@@ -1,7 +1,7 @@
 # Shared settings for the entry-point scripts. Source this file; do not execute it.
 #
 #   MODE         original | amino_prior            (default: original)
-#   AMINO_MODEL  pdb | md                          (default: pdb; used only when MODE=amino_prior)
+#   AMINO_MODEL  md                          (default: md; used only when MODE=amino_prior)
 #   DATA_ROOT    prepared dataset                  (default: <repo>/data)
 #   OUT_ROOT     checkpoints, caches, predictions  (default: <repo>/outputs)
 #   PYTHON       interpreter of the model's environment
@@ -10,7 +10,7 @@
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${MODE:-original}"
-AMINO_MODEL="${AMINO_MODEL:-pdb}"
+AMINO_MODEL="${AMINO_MODEL:-md}"
 # Paths are made absolute because some stages change the working directory.
 DATA_ROOT="$(realpath -m "${DATA_ROOT:-${ROOT}/data}")"
 OUT_ROOT="$(realpath -m "${OUT_ROOT:-${ROOT}/outputs}")"
