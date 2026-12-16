@@ -1,0 +1,423 @@
+# WaterFlow environment. Python 3.12, Linux, CUDA 12 GPU driver.
+#
+#   python3.12 -m venv .venv-waterflow
+#   .venv-waterflow/bin/pip install -r requirements-waterflow.txt
+#
+# Pinned export of the dependency lock shipped with WaterFlow
+# (waterflow/WaterFlow-main/uv.lock), without its development tools.
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cu126
+# PyG publishes a wheel listing, not a PEP 503 package index.
+--find-links https://data.pyg.org/whl/torch-2.8.0+cu126.html
+
+aiohappyeyeballs==2.6.1
+    # via aiohttp
+aiohttp==3.13.2
+    # via torch-geometric
+aiosignal==1.4.0
+    # via aiohttp
+annotated-types==0.7.0
+    # via pydantic
+anyio==4.12.1
+    # via httpx
+asttokens==3.0.1
+    # via stack-data
+attrs==25.4.0
+    # via
+    #   aiohttp
+    #   esm
+biopython==1.86
+    # via
+    #   dna-features-viewer
+    #   esm
+biotite==1.4.0
+    # via
+    #   esm
+    #   waterflow
+biotraj==1.2.2
+    # via biotite
+boto3==1.42.22
+    # via esm
+botocore==1.42.22
+    # via
+    #   boto3
+    #   s3transfer
+brotli==1.2.0
+    # via esm
+certifi==2025.11.12
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
+    #   sentry-sdk
+charset-normalizer==3.4.4
+    # via requests
+click==8.3.1
+    # via wandb
+cloudpathlib==0.23.0
+    # via esm
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via
+    #   click
+    #   ipython
+    #   loguru
+    #   tqdm
+comm==0.2.3
+    # via ipywidgets
+contourpy==1.3.3
+    # via matplotlib
+cycler==0.12.1
+    # via matplotlib
+decorator==5.2.1
+    # via ipython
+dna-features-viewer==3.1.5
+    # via esm
+e3nn==0.5.8
+    # via waterflow
+einops==0.8.1
+    # via
+    #   esm
+    #   pydssp
+esm==3.2.3
+    # via waterflow
+executing==2.2.1
+    # via stack-data
+filelock==3.20.1
+    # via
+    #   huggingface-hub
+    #   torch
+    #   transformers
+fonttools==4.61.1
+    # via matplotlib
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2025.12.0
+    # via
+    #   huggingface-hub
+    #   torch
+    #   torch-geometric
+gitdb==4.0.12
+    # via gitpython
+gitpython==3.1.45
+    # via wandb
+h11==0.16.0
+    # via httpcore
+hf-xet==1.2.0 ; platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpx==0.28.1
+    # via esm
+huggingface-hub==0.36.0
+    # via
+    #   tokenizers
+    #   transformers
+idna==3.11
+    # via
+    #   anyio
+    #   httpx
+    #   requests
+    #   yarl
+ipython==9.9.0
+    # via
+    #   esm
+    #   ipywidgets
+ipython-pygments-lexers==1.1.1
+    # via ipython
+ipywidgets==8.1.8
+    # via esm
+jaxtyping==0.3.11
+    # via waterflow
+jedi==0.19.2
+    # via ipython
+jinja2==3.1.6
+    # via
+    #   torch
+    #   torch-geometric
+jmespath==1.0.1
+    # via
+    #   boto3
+    #   botocore
+joblib==1.5.3
+    # via scikit-learn
+jupyterlab-widgets==3.0.16
+    # via ipywidgets
+kiwisolver==1.4.9
+    # via matplotlib
+loguru==0.7.3
+    # via waterflow
+markupsafe==3.0.3
+    # via jinja2
+matplotlib==3.10.8
+    # via
+    #   dna-features-viewer
+    #   waterflow
+matplotlib-inline==0.2.1
+    # via ipython
+mpmath==1.3.0
+    # via sympy
+msgpack==1.1.2
+    # via
+    #   biotite
+    #   msgpack-numpy
+msgpack-numpy==0.4.8
+    # via esm
+multidict==6.7.0
+    # via
+    #   aiohttp
+    #   yarl
+networkx==3.6.1
+    # via
+    #   biotite
+    #   torch
+numpy==1.26.4
+    # via
+    #   biopython
+    #   biotite
+    #   biotraj
+    #   contourpy
+    #   matplotlib
+    #   msgpack-numpy
+    #   pandas
+    #   pydssp
+    #   pymol-open-source-whl
+    #   scikit-learn
+    #   scipy
+    #   torch-geometric
+    #   torchtext
+    #   torchvision
+    #   transformers
+    #   waterflow
+nvidia-cublas-cu12==12.6.4.1 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via
+    #   nvidia-cudnn-cu12
+    #   nvidia-cusolver-cu12
+    #   torch
+nvidia-cuda-cupti-cu12==12.6.80 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-cuda-nvrtc-cu12==12.6.77 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-cuda-runtime-cu12==12.6.77 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-cudnn-cu12==9.10.2.21 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-cufft-cu12==11.3.0.4 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-cufile-cu12==1.11.1.6 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-curand-cu12==10.3.7.77 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-cusolver-cu12==11.7.1.2 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-cusparse-cu12==12.5.4.2 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via
+    #   nvidia-cusolver-cu12
+    #   torch
+nvidia-cusparselt-cu12==0.7.1 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-nccl-cu12==2.27.3 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+nvidia-nvjitlink-cu12==12.6.85 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via
+    #   nvidia-cufft-cu12
+    #   nvidia-cusolver-cu12
+    #   nvidia-cusparse-cu12
+    #   torch
+nvidia-nvtx-cu12==12.6.77 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+opt-einsum==3.4.0
+    # via opt-einsum-fx
+opt-einsum-fx==0.1.4
+    # via e3nn
+packaging==25.0
+    # via
+    #   biotite
+    #   dna-features-viewer
+    #   huggingface-hub
+    #   matplotlib
+    #   opt-einsum-fx
+    #   transformers
+    #   wandb
+pandas==2.3.3
+    # via
+    #   esm
+    #   waterflow
+parso==0.8.5
+    # via jedi
+pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
+    # via ipython
+pillow==12.0.0
+    # via
+    #   matplotlib
+    #   torchvision
+    #   waterflow
+platformdirs==4.5.1
+    # via wandb
+prompt-toolkit==3.0.52
+    # via ipython
+propcache==0.4.1
+    # via
+    #   aiohttp
+    #   yarl
+protobuf==6.33.2
+    # via wandb
+psutil==7.1.3
+    # via torch-geometric
+ptyprocess==0.7.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
+    # via pexpect
+pure-eval==0.2.3
+    # via stack-data
+py3dmol==2.5.3
+    # via esm
+pydantic==2.12.5
+    # via wandb
+pydantic-core==2.41.5
+    # via pydantic
+pydssp==0.9.1
+    # via esm
+pyg-lib==0.6.0+pt28cu126
+    # via waterflow
+pygments==2.19.2
+    # via
+    #   ipython
+    #   ipython-pygments-lexers
+pygtrie==2.5.0
+    # via esm
+pymol-open-source-whl==3.1.0.4
+    # via waterflow
+pyparsing==3.2.5
+    # via
+    #   matplotlib
+    #   torch-geometric
+python-dateutil==2.9.0.post0
+    # via
+    #   botocore
+    #   matplotlib
+    #   pandas
+pytz==2025.2
+    # via pandas
+pyyaml==6.0.3
+    # via
+    #   huggingface-hub
+    #   transformers
+    #   wandb
+regex==2025.11.3
+    # via transformers
+requests==2.32.5
+    # via
+    #   biotite
+    #   huggingface-hub
+    #   torch-geometric
+    #   torchtext
+    #   transformers
+    #   wandb
+s3transfer==0.16.0
+    # via boto3
+safetensors==0.7.0
+    # via transformers
+scikit-learn==1.8.0
+    # via
+    #   esm
+    #   waterflow
+scipy==1.16.3
+    # via
+    #   biotraj
+    #   e3nn
+    #   scikit-learn
+    #   torch-cluster
+    #   waterflow
+sentry-sdk==2.48.0
+    # via wandb
+setuptools==80.9.0
+    # via
+    #   torch
+    #   triton
+six==1.17.0
+    # via python-dateutil
+smmap==5.0.2
+    # via gitdb
+stack-data==0.6.3
+    # via ipython
+sympy==1.14.0
+    # via
+    #   e3nn
+    #   torch
+tenacity==9.1.2
+    # via esm
+threadpoolctl==3.6.0
+    # via scikit-learn
+tokenizers==0.21.4
+    # via transformers
+torch==2.8.0+cu126
+    # via
+    #   e3nn
+    #   esm
+    #   opt-einsum-fx
+    #   pydssp
+    #   torchtext
+    #   torchvision
+    #   waterflow
+torch-cluster==1.6.3+pt28cu126
+    # via waterflow
+torch-geometric==2.8.0
+    # via waterflow
+torch-scatter==2.1.2+pt28cu126
+    # via waterflow
+torchtext==0.18.0
+    # via esm
+torchvision==0.23.0
+    # via esm
+tqdm==4.67.1
+    # via
+    #   huggingface-hub
+    #   pydssp
+    #   torch-geometric
+    #   torchtext
+    #   transformers
+    #   waterflow
+traitlets==5.14.3
+    # via
+    #   ipython
+    #   ipywidgets
+    #   matplotlib-inline
+transformers==4.48.1
+    # via esm
+triton==3.4.0 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+    # via torch
+typing-extensions==4.15.0
+    # via
+    #   aiosignal
+    #   anyio
+    #   huggingface-hub
+    #   pydantic
+    #   pydantic-core
+    #   torch
+    #   typing-inspection
+    #   wandb
+typing-inspection==0.4.2
+    # via pydantic
+tzdata==2025.3
+    # via pandas
+urllib3==2.6.2
+    # via
+    #   botocore
+    #   requests
+    #   sentry-sdk
+wadler-lindig==0.1.7
+    # via jaxtyping
+wandb==0.23.1
+    # via waterflow
+wcwidth==0.2.14
+    # via prompt-toolkit
+widgetsnbextension==4.0.15
+    # via ipywidgets
+win32-setctime==1.2.0 ; sys_platform == 'win32'
+    # via loguru
+xxhash==3.6.0
+    # via torch-geometric
+yarl==1.22.0
+    # via aiohttp
+zstd==1.5.7.2
+    # via esm

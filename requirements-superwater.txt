@@ -1,0 +1,30 @@
+# SuperWater environment. Python 3.11, Linux, CUDA 11.8-capable GPU driver.
+#
+#   python3.11 -m venv .venv-superwater
+#   .venv-superwater/bin/pip install -r requirements-superwater.txt
+#
+# PyTorch and the compiled PyTorch Geometric extensions are served from their
+# own wheel indexes; e3nn 0.5.4 is installed from GitHub (needs git).
+# torch-geometric must stay at 2.6.x.
+--extra-index-url https://download.pytorch.org/whl/cu118
+--find-links https://data.pyg.org/whl/torch-2.5.0+cu118.html
+
+torch==2.5.1+cu118
+torch-geometric==2.6.1
+torch-cluster==1.6.3+pt25cu118
+torch-scatter==2.1.2+pt25cu118
+torch-sparse==0.6.18+pt25cu118
+torch-spline-conv==1.2.2+pt25cu118
+e3nn @ git+https://github.com/e3nn/e3nn.git@ef93f876c9985b3816aefb2982b3cf4325df6ba4  # tag 0.5.4, which is not on PyPI
+fair-esm==2.0.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.5
+scikit-learn==1.9.0
+networkx==3.6.1
+pyyaml==6.0.3
+tqdm
+biopython==1.88
+rdkit==2026.3.5
+openbabel-wheel
+wandb==0.29.0

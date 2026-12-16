@@ -1,0 +1,22 @@
+# WatGNN environment. Python 3.10, Linux, CUDA 12 GPU driver.
+#
+#   python3.10 -m venv .venv-watgnn
+#   .venv-watgnn/bin/pip install -r requirements-watgnn.txt
+#
+# PyTorch and DGL CUDA builds are served from their own wheel indexes, and the
+# SE3Transformer fork required by WatGNN is installed from GitHub (needs git).
+#
+# If the DGL wheel index (data.dgl.ai) cannot be reached, replace the dgl line
+# below with "dgl==1.1.3". That is the CPU build of the same version from PyPI:
+# everything installs, but WatGNN then runs on CPU only (DEVICE=cpu).
+--extra-index-url https://download.pytorch.org/whl/cu128
+--find-links https://data.dgl.ai/wheels/cu121/repo.html
+
+torch==2.11.0+cu128
+dgl==1.1.3+cu121
+torchdata==0.7.1
+e3nn==0.6.0
+numpy==2.2.6
+scipy==1.15.3
+psutil==7.2.2
+se3-transformer @ git+https://github.com/shadow1229/SE3Transformer.git@be1cd1391ff3e6fd199a4dd6687c3508e42f4b06

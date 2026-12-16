@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local data and run outputs
+/data*/
+/outputs*/
+/superwater/source/outputs/
+
+# Local environments and caches
+.venv*/
+/waterflow/.python/
+/waterflow/.uv-cache/
+/waterflow/.hf-cache/
+/waterflow/.mpl-cache/
