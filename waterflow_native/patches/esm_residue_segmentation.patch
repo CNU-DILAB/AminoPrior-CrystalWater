@@ -1,0 +1,55 @@
+--- WaterFlow-main/scripts/generate_esm_embeddings.py
++++ WaterFlow-main/scripts/generate_esm_embeddings.py
+@@ -40,7 +40,7 @@
+ from collections import Counter
+ from pathlib import Path
+ 
+-import numpy as np
++import biotite.structure as bts
+ import torch
+ from biotite.structure.io.pdb import PDBFile
+ from esm.models.esm3 import ESM3
+@@ -86,33 +86,21 @@
+         if len(protein_atoms) == 0:
+             raise ValueError(f"No protein atoms found in {struc_path}")
+ 
+-        # Extract ground truth sequence before mutating the array
+-        key_to_resname = {}
+-
+-        chain_id_arr = protein_atoms.chain_id
+-        res_id_arr = protein_atoms.res_id
+-        res_name_arr = protein_atoms.res_name
+-        ins_code_arr = np.array(
+-            [normalize_ins_code(x) for x in protein_atoms.ins_code], dtype=object
+-        )
+-
+-        for i in range(len(protein_atoms)):
+-            key = (chain_id_arr[i], res_id_arr[i], ins_code_arr[i])
+-            if key not in key_to_resname:
+-                key_to_resname[key] = res_name_arr[i]
+-
+-        unique_res_keys = list(key_to_resname.keys())
+-
+-        biotite_seq = [
+-            THREE_TO_ONE.get(key_to_resname[key], "X") for key in unique_res_keys
+-        ]
+-        num_residues = len(biotite_seq)
+-
+         # Sanitize the AtomArray so ESM accepts all residues. Uses the shared
+         # helper so residue-name canonicalization stays identical to the residue
+         # indexing in src/dataset.py.
+         protein_atoms = sanitize_res_names_for_esm(protein_atoms)
++        for i in range(len(protein_atoms)):
++            protein_atoms.ins_code[i] = normalize_ins_code(protein_atoms.ins_code[i])
+         protein_atoms.hetero[:] = False
++
++        # Match the graph's residue segmentation, including distinct modified
++        # residues that share a chain/residue number with a canonical residue.
++        biotite_seq = [
++            THREE_TO_ONE.get(str(residue.res_name[0]), "X")
++            for residue in bts.residue_iter(protein_atoms)
++        ]
++        num_residues = len(biotite_seq)
+ 
+         # Write sanitized array to an in-memory buffer
+         sanitized_pdb = PDBFile()

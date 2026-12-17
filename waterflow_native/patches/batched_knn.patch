@@ -1,0 +1,18 @@
+--- WaterFlow-main/src/flow.py
++++ WaterFlow-main/src/flow.py
+@@ -325,9 +325,14 @@
+     homogeneous = src_pos is dst_pos
+ 
+     if policy == "knn":
++        # Isolated-node queries may omit the last graph, but both ptrs need B+1 entries.
++        batch_size = None
++        if batch_src is not None and batch_dst is not None:
++            batch_size = max(int(batch_src.max()), int(batch_dst.max())) + 1
+         # Asked for each destination's nearest sources, so sources come back second.
+         dst_idx, src_idx = knn(
+-            x=src_pos, y=dst_pos, k=k, batch_x=batch_src, batch_y=batch_dst
++            x=src_pos, y=dst_pos, k=k, batch_x=batch_src, batch_y=batch_dst,
++            batch_size=batch_size,
+         )
+         edge_index = torch.stack((src_idx, dst_idx), dim=0)
+         if homogeneous:

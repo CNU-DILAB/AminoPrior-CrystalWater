@@ -1,0 +1,21 @@
+--- WaterFlow-main/scripts/train_confidence.py
++++ WaterFlow-main/scripts/train_confidence.py
+@@ -602,7 +602,7 @@
+     )
+ 
+ 
+-def main() -> None:
++def main(epoch_end=None) -> None:
+     args = parse_args()
+     rank, local_rank, world_size = setup_distributed()
+     main_proc = is_main_process(rank)
+@@ -815,6 +815,9 @@
+         elif is_best:
+             best_aucpr = aucpr
+ 
++        if epoch_end is not None and epoch_end(epoch + 1, val_metrics["loss"], run_dir):
++            break
++
+     if wandb_run is not None:
+         wandb_run.finish()
+     teardown_distributed()

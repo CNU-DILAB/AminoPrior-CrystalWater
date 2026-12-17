@@ -1,0 +1,108 @@
+--- WaterFlow-main/scripts/train.py
++++ WaterFlow-main/scripts/train.py
+@@ -1079,25 +1079,35 @@
+             rolling window
+     """
+     path.parent.mkdir(parents=True, exist_ok=True)
+-    torch.save(
+-        {
+-            "epoch": epoch,
+-            "optimizer_step_count": optimizer_step_count,
+-            "model_state_dict": model.state_dict(),
+-            "optimizer_state_dict": optimizer.state_dict(),
+-            "warmup_scheduler_state_dict": warmup_scheduler.state_dict()
+-            if warmup_scheduler
+-            else None,
+-            "main_scheduler_state_dict": main_scheduler.state_dict()
+-            if main_scheduler
+-            else None,
+-            "best_val_loss": best_val_loss,
+-            "best_sel_score": best_sel_score,
+-            "selection_metric": selection_metric,
+-            "sel_history": sel_history,
+-        },
+-        path,
+-    )
++    payload = {
++        "epoch": epoch,
++        "optimizer_step_count": optimizer_step_count,
++        "model_state_dict": model.state_dict(),
++        "optimizer_state_dict": optimizer.state_dict(),
++        "warmup_scheduler_state_dict": warmup_scheduler.state_dict()
++        if warmup_scheduler
++        else None,
++        "main_scheduler_state_dict": main_scheduler.state_dict()
++        if main_scheduler
++        else None,
++        "best_val_loss": best_val_loss,
++        "best_sel_score": best_sel_score,
++        "selection_metric": selection_metric,
++        "sel_history": sel_history,
++    }
++    temporary = None
++    try:
++        with tempfile.NamedTemporaryFile(
++            dir=path.parent, prefix=f".{path.name}.", suffix=".tmp", delete=False
++        ) as handle:
++            temporary = Path(handle.name)
++            torch.save(payload, handle)
++            handle.flush()
++            os.fsync(handle.fileno())
++        temporary.replace(path)
++    finally:
++        if temporary is not None:
++            temporary.unlink(missing_ok=True)
+     logger.info(f"{'Best ' if best else ''}Checkpoint saved: {path}")
+ 
+ 
+@@ -1213,7 +1223,7 @@
+         shutil.rmtree(tmpdir, ignore_errors=True)
+ 
+ 
+-def main():
++def main(epoch_end=None, forward_check=None):
+     """Run the full training pipeline."""
+     args = parse_args()
+ 
+@@ -1388,7 +1398,7 @@
+     if _uses_cached_embeddings(args.encoder_type):
+         logger.info(f"Testing forward pass with {args.encoder_type.upper()}...")
+         raw_model.eval()
+-        batch = next(iter(train_loader)).to(device)
++        batch = (forward_check(train_loader) if forward_check is not None else next(iter(train_loader))).to(device)
+         with torch.no_grad():
+             num_graphs = int(batch["protein"].batch.max().item()) + 1
+             t = torch.zeros(num_graphs, device=device)
+@@ -1578,7 +1588,22 @@
+                 sel_history=sel_history,
+             )
+ 
+-        if epoch % args.save_every == 0 and main_proc:
++        should_stop = epoch_end(epoch, val_metrics["val/loss"], run_dir) if epoch_end is not None else False
++        if epoch_end is not None and main_proc:
++            save_checkpoint(
++                raw_model,
++                optimizer,
++                warmup_scheduler,
++                main_scheduler,
++                epoch,
++                optimizer_step_count,
++                run_dir / "checkpoints" / "last.pt",
++                best_val_loss=best_val_loss,
++                best_sel_score=best_sel_score,
++                selection_metric=selection_metric,
++                sel_history=sel_history,
++            )
++        if (epoch % args.save_every == 0 or should_stop) and main_proc:
+             save_checkpoint(
+                 raw_model,
+                 optimizer,
+@@ -1595,6 +1620,8 @@
+ 
+         # Realign ranks: rank 0 may have spent extra time writing checkpoints.
+         ddp_barrier()
++        if should_stop:
++            break
+ 
+     wandb.finish()
+     teardown_distributed()
