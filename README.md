@@ -14,7 +14,7 @@ and **WaterFlow**), each in two modes:
 Everything else is the same in both modes. Each model is trained from scratch; the amino prior is
 never updated.
 
-> 📦 **Included:** code of the three models, the amino-prior network with two pretrained
+> 📦 **Included:** code of the three models, the amino-prior network with its pretrained
 > checkpoints, shared evaluation code, and one script per step.
 > 🚫 **Not included:** the dataset and any trained model, prediction or result file.
 
