@@ -17,8 +17,8 @@ PROBES="${PROBES:-per_residue}"
 RUN_DIR="${RUN_DIR:-${OUT_ROOT}/watgnn_${RUN_TAG}_${PROBES}}"
 source "${ROOT}/scripts/_watgnn_probe_args.sh"
 
-exec "${PYTHON}" "${ROOT}/watgnn_native/train_watgnn_pdb.py" \
-  --watgnn-source "${ROOT}/watgnn_upstream" \
+exec "${PYTHON}" "${TOOLS}/watgnn_native/train_watgnn_pdb.py" \
+  --watgnn-source "${TOOLS}/watgnn_upstream" \
   --data-root "${DATA_ROOT}" \
   --run-dir "${RUN_DIR}" \
   --epochs "${EPOCHS:-150}" \

@@ -1,5 +1,5 @@
 # SuperWater paths and proposal arguments. Source after _common.sh.
-REPO_DIR="${ROOT}/superwater/source"
+REPO_DIR="${TOOLS}/superwater/source"
 DATA_DIR="${DATA_DIR:-${DATA_ROOT}/superwater_shared}"
 SPLIT_DIR="${SPLIT_DIR:-${DATA_ROOT}/manifests}"
 RUN_ROOT="${RUN_ROOT:-${OUT_ROOT}/superwater_${RUN_TAG}}"

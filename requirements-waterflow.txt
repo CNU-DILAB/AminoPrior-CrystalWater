@@ -4,7 +4,7 @@
 #   .venv-waterflow/bin/pip install -r requirements-waterflow.txt
 #
 # Pinned export of the dependency lock shipped with WaterFlow
-# (waterflow/WaterFlow-main/uv.lock), without its development tools.
+# (tools/waterflow/WaterFlow-main/uv.lock), without its development tools.
 --index-url https://pypi.org/simple
 --extra-index-url https://download.pytorch.org/whl/cu126
 # PyG publishes a wheel listing, not a PEP 503 package index.

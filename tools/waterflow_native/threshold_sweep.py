@@ -77,7 +77,7 @@ def inspect_source(run: Path, splits: list[str]) -> dict:
 
 def _cached_sample(task):
     import torch
-    from GWGNN.metrics import gwcnn_compatible_metrics
+    from water_metrics.metrics import gwcnn_compatible_metrics
     from src.confidence import cluster_waters_vdw
 
     sid, split, raw_file, truth_file, is_common, thresholds, cutoff = task
@@ -113,7 +113,7 @@ def _write_csv(path: Path, rows: list[dict]):
 
 
 def _summarize(rows, expected, cutoff):
-    from GWGNN.metrics import finalize_metric_totals, init_metric_totals, update_metric_totals
+    from water_metrics.metrics import finalize_metric_totals, init_metric_totals, update_metric_totals
 
     totals = init_metric_totals((cutoff,))
     for row in rows:

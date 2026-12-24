@@ -33,13 +33,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--data-root",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "data",
+        default=Path(__file__).resolve().parents[2] / "data" / "prepared",
         help="Dataset root with train/, validation/, test/ and manifests/.",
     )
     parser.add_argument(
         "--run-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "outputs" / "watgnn",
+        default=Path(__file__).resolve().parents[2] / "outputs" / "watgnn",
         help="Output directory for checkpoints, logs and predictions.",
     )
     parser.add_argument("--epochs", type=int, default=150)

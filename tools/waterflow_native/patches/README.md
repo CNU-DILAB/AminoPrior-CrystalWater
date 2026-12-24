@@ -30,7 +30,7 @@ The patch preserves graph IDs, nearest-neighbour direction, k, radius policy,
 and graph isolation; it does not remove the confidence model's KNN fallback.
 
 Two Git metadata files of the upstream repository, `.gitignore` and
-`.gitattributes`, are left out of `waterflow/WaterFlow-main/`. The first would
+`.gitattributes`, are left out of `tools/waterflow/WaterFlow-main/`. The first would
 hide `figures/` and the second would route the Git LFS pointer files in
 `checkpoints/` through LFS when this folder is placed under Git. Both remain in
 the ZIP, and the integrity test checks that they are the only omitted files.

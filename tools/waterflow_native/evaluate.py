@@ -49,7 +49,7 @@ def evaluate(args):
 
     upstream_path()
     sys.path.insert(0, str(ROOT / "common_metrics"))
-    from GWGNN.metrics import finalize_metric_totals, gwcnn_compatible_metrics, init_metric_totals, update_metric_totals
+    from water_metrics.metrics import finalize_metric_totals, gwcnn_compatible_metrics, init_metric_totals, update_metric_totals
     from src.confidence import build_confidence_model
     from src.inference_graph import build_inference_graph
     from scripts.inference import build_model_from_config
@@ -245,7 +245,7 @@ def main(argv=None):
     env = os.environ
     parser = argparse.ArgumentParser(description=__doc__)
     mode = env.get("PROPOSAL_MODE", "original")
-    parser.add_argument("--run-dir", type=Path, default=Path(env.get("RUN_DIR", ROOT / "outputs" / f"waterflow_{mode}")))
+    parser.add_argument("--run-dir", type=Path, default=Path(env.get("RUN_DIR", ROOT.parent / "outputs" / f"waterflow_{mode}")))
     parser.add_argument("--prepared-dir", type=Path, default=Path(env["PREPARED_DIR"]) if env.get("PREPARED_DIR") else None)
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--flow-checkpoint", type=Path)

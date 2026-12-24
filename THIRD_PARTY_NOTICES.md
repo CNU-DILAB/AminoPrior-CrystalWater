@@ -1,26 +1,28 @@
 # Third-party code
 
-This folder redistributes three existing predictors with the changes listed in `README.md`.
+This repository redistributes three existing predictors with the changes listed in
+[docs/DETAILS.md](docs/DETAILS.md#third-party-code-and-changes).
 Their authors hold the copyright of the original code; please cite their papers when using it.
 
 ## SuperWater
 
-- Location: `superwater/source/`
+- Location: `tools/superwater/source/`
 - Source: https://github.com/xiaohan-kuang/SuperWater
-- Licence: MIT, Copyright (c) 2025 Xiaohan Kuang. The licence text is in `superwater/source/LICENSE`.
+- Licence: MIT, Copyright (c) 2025 Xiaohan Kuang. The licence text is in `tools/superwater/source/LICENSE`.
 
 ## WatGNN
 
-- Location: `watgnn_upstream/`
+- Location: `tools/watgnn_upstream/`
 - Source: https://github.com/shadow1229/WatGNN
-- Licence: declared as "MIT License" in `watgnn_upstream/pyproject.toml`. The copy used here
+- Licence: declared as "MIT License" in `tools/watgnn_upstream/pyproject.toml`. The copy used here
   did not include a separate licence file.
 - Reference: S. Park, "Water position prediction with SE(3)-Graph Neural Network", bioRxiv (2024).
 - Requires the SE3Transformer fork at https://github.com/shadow1229/SE3Transformer (not included).
 
 ## WaterFlow
 
-- Location: `waterflow/WaterFlow-main/` (patched) and `WaterFlow-main.zip` (unmodified archive)
+- Location: `tools/waterflow/WaterFlow-main/` (four files patched; the diffs are in
+  `tools/waterflow_native/patches/`). The unmodified archive is not included.
 - Version: archive of commit `8fe20d965b20abb631560d75d3499d2ade489f1a`
 - Licence: the archive contains no licence file or licence statement.
 - Reference: Srivastava V, Mai H, Collins M, Holton JM, Wall ME, Wankowicz SA. "WaterFlow:

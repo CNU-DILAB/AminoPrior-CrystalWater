@@ -10,12 +10,12 @@ from pathlib import Path
 
 import numpy as np
 
-HANDOFF_ROOT = Path(__file__).resolve().parents[1]
-METRICS_ROOT = HANDOFF_ROOT / "common_metrics"
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+METRICS_ROOT = TOOLS_ROOT / "common_metrics"
 if str(METRICS_ROOT) not in sys.path:
     sys.path.insert(0, str(METRICS_ROOT))
 
-from GWGNN.metrics import (  # noqa: E402
+from water_metrics.metrics import (  # noqa: E402
     finalize_metric_totals,
     gwcnn_compatible_metrics,
     init_metric_totals,

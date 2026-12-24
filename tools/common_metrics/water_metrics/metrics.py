@@ -76,7 +76,7 @@ def gwcnn_compatible_metrics(
 
     GalaxyWater-CNN reports precision/recall/F1, coordinate MAE, mean matched
     3D distance, and count MAE after one-to-one greedy matching at distance
-    cutoffs.  GWGNN also exposes Coverage as the same denominator as recall.
+    cutoffs.  This module also exposes Coverage as the same denominator as recall.
     """
     pred_coords = np.asarray(pred_coords, dtype=np.float32).reshape(-1, 3)
     true_coords = np.asarray(true_coords, dtype=np.float32).reshape(-1, 3)

@@ -22,8 +22,8 @@ if [[ ! -f "${CHECKPOINT}" ]]; then
   exit 2
 fi
 
-"${PYTHON}" "${ROOT}/watgnn_native/train_watgnn_pdb.py" \
-  --watgnn-source "${ROOT}/watgnn_upstream" \
+"${PYTHON}" "${TOOLS}/watgnn_native/train_watgnn_pdb.py" \
+  --watgnn-source "${TOOLS}/watgnn_upstream" \
   --data-root "${DATA_ROOT}" \
   --run-dir "${EVAL_DIR}" \
   --resume "${CHECKPOINT}" \
@@ -31,7 +31,7 @@ fi
   --device "${DEVICE}" \
   "${PROBE_ARGS[@]}"
 
-exec "${PYTHON}" "${ROOT}/watgnn_native/summarize_watgnn_pdb_metrics.py" \
+exec "${PYTHON}" "${TOOLS}/watgnn_native/summarize_watgnn_pdb_metrics.py" \
   --run-dir "${EVAL_DIR}" \
   --native-root "${DATA_ROOT}" \
   --out "${EVAL_DIR}/metrics_summary.json" \

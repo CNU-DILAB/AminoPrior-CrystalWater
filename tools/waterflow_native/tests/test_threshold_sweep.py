@@ -14,7 +14,7 @@ from waterflow_native.threshold_sweep import _cached_sample, _worker_setup, insp
 @pytest.fixture
 def cached_runs(tmp_path):
     _worker_setup()
-    from GWGNN.metrics import finalize_metric_totals, gwcnn_compatible_metrics, init_metric_totals, update_metric_totals
+    from water_metrics.metrics import finalize_metric_totals, gwcnn_compatible_metrics, init_metric_totals, update_metric_totals
 
     prepared = tmp_path / "prepared"
     write_json(prepared / "protocol.json", {"dataset_sha256": "synthetic-test-only"})

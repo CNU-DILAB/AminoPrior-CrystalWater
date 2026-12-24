@@ -8,10 +8,12 @@ import re
 import sys
 from pathlib import Path
 
+# ROOT is the tools/ folder (model code, amino prior, metrics). Data and run
+# outputs live one level up, in the repository folder.
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "waterflow" / "WaterFlow-main"
-DEFAULT_DATA = ROOT / "data"
-DEFAULT_PREPARED = ROOT / "outputs" / "waterflow_data"
+DEFAULT_DATA = ROOT.parent / "data" / "prepared"
+DEFAULT_PREPARED = ROOT.parent / "outputs" / "waterflow_data"
 DEFAULT_AMINO_CACHE_SIZE = 4096
 MODELS = ("original", "amino_prior")
 WATER_NAMES = {"HOH", "WAT", "H2O", "DOD"}

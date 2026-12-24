@@ -97,7 +97,7 @@ def prepare_one(source: Path, split_dir: Path, shared_root: Path, bcut: float) -
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source-root", type=Path, required=True)
-    parser.add_argument("--output-root", type=Path, default=Path(__file__).resolve().parents[1] / "data")
+    parser.add_argument("--output-root", type=Path, default=Path(__file__).resolve().parents[1] / "data" / "prepared")
     parser.add_argument("--bcut", type=float, default=40.0, help="Keep water oxygens with B-factor below this value.")
     args = parser.parse_args()
 

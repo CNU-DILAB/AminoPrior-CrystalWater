@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize WatGNN native-PDB predictions with the shared GWGNN metrics."""
+"""Summarize WatGNN native-PDB predictions with the shared water metrics."""
 
 from __future__ import annotations
 
@@ -10,12 +10,12 @@ from pathlib import Path
 
 import numpy as np
 
-HANDOFF_ROOT = Path(__file__).resolve().parents[1]
-METRICS_ROOT = HANDOFF_ROOT / "common_metrics"
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+METRICS_ROOT = TOOLS_ROOT / "common_metrics"
 if str(METRICS_ROOT) not in sys.path:
     sys.path.insert(0, str(METRICS_ROOT))
 
-from GWGNN.metrics import finalize_metric_totals, gwcnn_compatible_metrics, init_metric_totals, update_metric_totals
+from water_metrics.metrics import finalize_metric_totals, gwcnn_compatible_metrics, init_metric_totals, update_metric_totals
 
 
 WATER_RESNAMES = {"HOH", "WAT", "H2O", "DOD"}

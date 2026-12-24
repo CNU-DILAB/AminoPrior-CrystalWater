@@ -4,13 +4,14 @@ __pycache__/
 .pytest_cache/
 
 # Local data and run outputs
-/data*/
+/data/prepared*/
+/split_pdbs*/
 /outputs*/
-/superwater/source/outputs/
+/tools/superwater/source/outputs/
 
 # Local environments and caches
 .venv*/
-/waterflow/.python/
-/waterflow/.uv-cache/
-/waterflow/.hf-cache/
-/waterflow/.mpl-cache/
+/tools/waterflow/.python/
+/tools/waterflow/.uv-cache/
+/tools/waterflow/.hf-cache/
+/tools/waterflow/.mpl-cache/

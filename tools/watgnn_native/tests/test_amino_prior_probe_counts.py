@@ -178,7 +178,7 @@ class ProbeCountTests(unittest.TestCase):
             saved = '{"config": {"probe_mode": "amino_prior"}}\n'
             path.write_text(saved)
             argv = ["train", "--run-dir", folder, "--device", "cpu", "--probe-mode", "amino_prior",
-                    "--amino-model-path", str(ROOT / "amino_model.pt")]
+                    "--amino-model-path", str(ROOT / "amino_prior" / "amino_model_md.pt")]
             with patch.object(sys, "argv", argv):
                 args = training.parse_args()
             self.assertEqual(args.amino_prior_count_mode, "match_grid")
@@ -215,9 +215,9 @@ class ProbeCountTests(unittest.TestCase):
                     b = int(((new["resno_list"] == resid) & (new["probe_mask_list"] > .5)).sum())
                     self.assertEqual(a, b)
 
-    @unittest.skipUnless((ROOT / "amino_model.pt").is_file(), "Real frozen checkpoint unavailable")
+    @unittest.skipUnless((ROOT / "amino_prior" / "amino_model_md.pt").is_file(), "Real frozen checkpoint unavailable")
     def test_real_frozen_checkpoint_matches_budget_without_updates(self):
-        gen = prior.AminoPriorProbeGenerator(ROOT / "amino_model.pt", ROOT / "amino_model.py", device="cpu", count_mode="match_grid")
+        gen = prior.AminoPriorProbeGenerator(ROOT / "amino_prior" / "amino_model_md.pt", ROOT / "amino_prior" / "amino_model.py", device="cpu", count_mode="match_grid")
         before = {k: v.clone() for k, v in gen.model.state_dict().items()}
         out = gen.generate_probe_data(synthetic_atoms())
         self.assertEqual(len(out["pos"]), 16)

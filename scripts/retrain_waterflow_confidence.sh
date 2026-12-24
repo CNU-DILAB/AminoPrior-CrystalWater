@@ -14,7 +14,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/_common.sh"
 
 ACCEPT_RADIUS="${ACCEPT_RADIUS:-2.5}"
 LABEL_MODE="${LABEL_MODE:-hard}"
-SOURCE_RUN_DIR="${SOURCE_RUN_DIR:-${OUT_ROOT}/waterflow_${RUN_TAG}}"
+SOURCE_RUN_DIR="$(realpath -m "${SOURCE_RUN_DIR:-${OUT_ROOT}/waterflow_${RUN_TAG}}")"
 RUN_DIR="${RUN_DIR:-${SOURCE_RUN_DIR}_confidence${ACCEPT_RADIUS/./p}_${LABEL_MODE}}"
 source "${ROOT}/scripts/_waterflow_env.sh"
 
