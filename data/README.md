@@ -4,7 +4,7 @@ The paper uses two datasets.
 
 | Folder | Dataset | In this repository |
 |---|---|---|
-| `crystal_water/` | protein crystal structures with crystallographic waters, used to train and test the three predictors | ID list of the test set |
+| `crystal_water/` | protein crystal structures with crystallographic waters, used to train and test the three benchmark models | ID list of the test set |
 | `amino_acid_md/` | hydration data from MD simulations of capped amino acids, used to pretrain AminoPrior | description only |
 
 Not yet included: the ID lists of the training and validation sets, and the MD hydration records.
@@ -26,7 +26,7 @@ An entry is named `<PDB ID>_<chain>`, for example `1AMX_A`.
 The structure files themselves are not redistributed here. To use them:
 
 1. Download the entries from https://www.rcsb.org and write one PDB file per chain, keeping the
-   `HOH` records and the original B-factors.
+   `HOH` records and the B-factors unchanged.
 2. Sort the files into `split_pdbs/train/`, `split_pdbs/validation/` and `split_pdbs/test/`.
 3. Convert them:
 

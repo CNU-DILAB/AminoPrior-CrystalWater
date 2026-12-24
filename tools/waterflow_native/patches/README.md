@@ -4,14 +4,14 @@ The supplied ZIP remains the upstream reference. Its two training entry
 points accept an optional `epoch_end` callback. A true return
 breaks the epoch loop normally, preserving cleanup and checkpoint selection.
 The flow loop also writes a periodic-format checkpoint at the stopping epoch.
-With the RED30 callback, it overwrites `last.pt` after every completed epoch.
+With the callback of this repository, it overwrites `last.pt` after every completed epoch.
 Flow checkpoint writes use a temporary file and atomic replacement so a failed
 write cannot destroy the previous saved checkpoint.
 The flow entrypoint also accepts an optional `forward_check` batch callback.
-RED30 supplies a single-process preview of the same dataset/batch sampler;
+This repository supplies a single-process preview of the same dataset/batch sampler;
 direct official execution retains its original startup-check implementation.
 
-The RED30 launcher supplies the validation-loss callback; direct official
+The launcher of this repository supplies the validation-loss callback; direct official
 training without a callback retains its original checkpoint schedule. Model, loss,
 optimizer and scheduler implementations are unchanged. The adjacent patches
 record every difference from the ZIP and are checked by the integrity test.

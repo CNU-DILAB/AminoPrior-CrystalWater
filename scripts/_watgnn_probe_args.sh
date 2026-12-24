@@ -38,5 +38,5 @@ case "${MODE}" in
       --random-probe-label-cutoff "${RANDOM_PROBE_LABEL_CUTOFF:-2.5}"
     )
     ;;
-  *) printf 'MODE must be "original", "amino_prior" or "random_gaussian", got "%s"\n' "${MODE}" >&2; exit 2 ;;
+  *) printf 'MODE must be "baseline", "aminoprior" or "random_gaussian", got "%s"\n' "${MODE}" >&2; exit 2 ;;
 esac

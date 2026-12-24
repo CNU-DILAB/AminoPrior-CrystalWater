@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Train SuperWater: ESM-2 embeddings -> score model -> confidence model.
 #
-#   MODE=original      reverse diffusion starts from N(0, sigma_max^2 I)
-#   MODE=amino_prior   reverse diffusion starts from the frozen amino prior
+#   MODE=baseline     reverse diffusion starts from N(0, sigma_max^2 I)
+#   MODE=aminoprior   reverse diffusion starts from the frozen AminoPrior
 #
 # The score model is trained with the denoising objective, which does not use
 # the starting positions, so MODE only affects the samples on which the

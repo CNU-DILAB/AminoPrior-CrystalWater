@@ -96,8 +96,8 @@ def plan_experiment(args):
                              else saved.get("confidence_gradient_checkpointing", True))
     command = [sys.executable, "-m", "waterflow_native.launch", "--module", "scripts.train_confidence",
                "--proposal-mode", mode, "--structures", str(prepared / "structures"),
-               "--amino-model-path", str(flow.get("amino_model_path", ROOT / "amino_prior" / "amino_model_md.pt")),
-               "--amino-model-py", str(flow.get("amino_model_py", ROOT / "amino_prior" / "amino_model.py")),
+               "--amino-model-path", str(flow.get("amino_model_path", ROOT / "AminoPrior" / "amino_model_md.pt")),
+               "--amino-model-py", str(flow.get("amino_model_py", ROOT / "AminoPrior" / "amino_model.py")),
                "--amino-prior-device", str(flow.get("amino_prior_device", args.device)),
                "--seed", str(outer.get("seed", 42)), "--early-stop-patience", str(patience),
                "--early-stop-min-delta", str(min_delta),

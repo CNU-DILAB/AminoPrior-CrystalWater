@@ -38,7 +38,7 @@ for cap in ${CAPS:-0.05 0.1}; do
     --save_pos --save_pos_path "${pred_dir}" --output_format pdb \
     "${PROPOSAL_ARGS[@]}"
 
-  "${PYTHON}" "${TOOLS}/superwater/evaluate_red30_native.py" \
+  "${PYTHON}" "${TOOLS}/superwater/evaluate_predictions.py" \
     --data-root "${DATA_DIR}" \
     --split-manifest "${TEST_SPLIT}" \
     --prediction-root "${pred_dir}" \

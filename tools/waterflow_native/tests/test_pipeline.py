@@ -167,7 +167,7 @@ def test_frozen_prior_has_exact_count_and_no_grad(native, tmp_path):
     graph = build_inference_graph(prepared / "structures" / "TRN1_A" / "TRN1_A_final.pdb", include_ligands=False)
     assert graph["water"].pos.shape == (0, 3)
     batch = Batch.from_data_list([graph, graph])
-    prior = FrozenAminoPrior(prepared / "structures", ROOT / "amino_prior" / "amino_model_md.pt", ROOT / "amino_prior" / "amino_model.py", batch_size=2)
+    prior = FrozenAminoPrior(prepared / "structures", ROOT / "AminoPrior" / "amino_model_md.pt", ROOT / "AminoPrior" / "amino_model.py", batch_size=2)
     before = {key: value.clone() for key, value in prior.model.state_dict().items()}
     batch_w = torch.tensor([0, 0, 0, 1, 1])
     result = prior.sample(batch, batch_w, torch.device("cpu"), torch.randn(5, 3))
@@ -212,8 +212,8 @@ def prior_case(native, tmp_path):
     prepare(native, native / "manifests", prepared)
 
     def factory(**overrides):
-        options = dict(structures=prepared / "structures", checkpoint=ROOT / "amino_prior" / "amino_model_md.pt",
-                       model_py=ROOT / "amino_prior" / "amino_model.py", device="cpu", batch_size=2,
+        options = dict(structures=prepared / "structures", checkpoint=ROOT / "AminoPrior" / "amino_model_md.pt",
+                       model_py=ROOT / "AminoPrior" / "amino_model.py", device="cpu", batch_size=2,
                        cache_dir=tmp_path / "pools")
         options.update(overrides)
         return FrozenAminoPrior(**options)
@@ -281,12 +281,12 @@ def test_pool_cache_invalidates_changed_inputs_and_settings(prior_case, tmp_path
     assert prior.cache_misses == 3
     assert factory(batch_size=1).namespace_hash != prior.namespace_hash
     checkpoint = tmp_path / "other_model.pt"
-    state = torch.load(ROOT / "amino_prior" / "amino_model_md.pt", map_location="cpu", weights_only=False)
+    state = torch.load(ROOT / "AminoPrior" / "amino_model_md.pt", map_location="cpu", weights_only=False)
     state["cache_test_marker"] = True
     torch.save(state, checkpoint)
     assert factory(checkpoint=checkpoint).namespace_hash != prior.namespace_hash
     model_py = tmp_path / "other_model.py"
-    model_py.write_text((ROOT / "amino_prior" / "amino_model.py").read_text() + "\n# cache invalidation test\n")
+    model_py.write_text((ROOT / "AminoPrior" / "amino_model.py").read_text() + "\n# cache invalidation test\n")
     assert factory(model_py=model_py).namespace_hash != prior.namespace_hash
 
 

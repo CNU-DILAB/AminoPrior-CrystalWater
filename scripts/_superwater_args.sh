@@ -30,5 +30,5 @@ case "${MODE}" in
       --amino_batch_size "${AMINO_BATCH_SIZE:-256}"
     )
     ;;
-  *) printf 'MODE must be "original" or "amino_prior", got "%s"\n' "${MODE}" >&2; exit 2 ;;
+  *) printf 'MODE must be "baseline" or "aminoprior", got "%s"\n' "${MODE}" >&2; exit 2 ;;
 esac

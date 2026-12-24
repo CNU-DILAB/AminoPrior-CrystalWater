@@ -70,8 +70,8 @@ def parse_args(argv=None):
     parser.add_argument("--splits", default="validation,test")
     parser.add_argument("--method", choices=["euler", "rk4"], default="euler")
     parser.add_argument("--bcut", type=float, default=40.0)
-    parser.add_argument("--amino-model-path", type=Path, default=Path(env.get("AMINO_MODEL_PATH", ROOT / "amino_prior" / "amino_model_md.pt")))
-    parser.add_argument("--amino-model-py", type=Path, default=Path(env.get("AMINO_MODEL_PY", ROOT / "amino_prior" / "amino_model.py")))
+    parser.add_argument("--amino-model-path", type=Path, default=Path(env.get("AMINO_MODEL_PATH", ROOT / "AminoPrior" / "amino_model_md.pt")))
+    parser.add_argument("--amino-model-py", type=Path, default=Path(env.get("AMINO_MODEL_PY", ROOT / "AminoPrior" / "amino_model.py")))
     parser.add_argument("--amino-prior-device", default=env.get("AMINO_PRIOR_DEVICE"),
                         help="Frozen prior device; defaults to the WaterFlow device")
     parser.add_argument("--amino-batch-size", type=int, default=int(env.get("AMINO_BATCH_SIZE", 128)))

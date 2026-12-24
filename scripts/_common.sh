@@ -1,7 +1,9 @@
 # Shared settings for the entry-point scripts. Source this file; do not execute it.
 #
-#   MODE         original | amino_prior            (default: original)
-#   AMINO_MODEL  md                          (default: md; used only when MODE=amino_prior)
+#   MODE         baseline | aminoprior             (default: baseline)
+#                baseline    each model generates its own candidate positions
+#                aminoprior  candidate positions come from the frozen AminoPrior
+#   AMINO_MODEL  md                                (AminoPrior weights; used only when MODE=aminoprior)
 #   DATA_ROOT    prepared dataset                  (default: <repo>/data/prepared)
 #   OUT_ROOT     checkpoints, caches, predictions  (default: <repo>/outputs)
 #   PYTHON       interpreter of the model's environment
@@ -9,9 +11,16 @@
 #   DEVICE       cuda | cpu                        (default: cuda)
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# Model code, the amino prior and the shared metrics live in tools/.
+# Model code, AminoPrior and the shared metrics live in tools/.
 TOOLS="${ROOT}/tools"
-MODE="${MODE:-original}"
+MODE="${MODE:-baseline}"
+# The model code names the two modes "original" and "amino_prior"; those names
+# are still accepted here. RUN_TAG is the name used for output folders.
+case "${MODE}" in
+  baseline|original)                  MODE=original;    RUN_TAG=baseline ;;
+  aminoprior|AminoPrior|amino_prior)  MODE=amino_prior; RUN_TAG=aminoprior ;;
+  *)                                  RUN_TAG="${MODE}" ;;
+esac
 AMINO_MODEL="${AMINO_MODEL:-md}"
 # Paths are made absolute because some stages change the working directory.
 DATA_ROOT="$(realpath -m "${DATA_ROOT:-${ROOT}/data/prepared}")"
@@ -23,21 +32,19 @@ if [[ -z "${PYTHON:-}" ]]; then
   fi
 fi
 DEVICE="${DEVICE:-cuda}"
-AMINO_MODEL_PY="$(realpath -m "${AMINO_MODEL_PY:-${TOOLS}/amino_prior/amino_model.py}")"
+AMINO_MODEL_PY="$(realpath -m "${AMINO_MODEL_PY:-${TOOLS}/AminoPrior/amino_model.py}")"
 
 case "${AMINO_MODEL}" in
-  md)  : "${AMINO_MODEL_PATH:=${TOOLS}/amino_prior/amino_model_md.pt}" ;;
+  md)  : "${AMINO_MODEL_PATH:=${TOOLS}/AminoPrior/amino_model_md.pt}" ;;
   *)   printf 'AMINO_MODEL must be "md", got "%s"\n' "${AMINO_MODEL}" >&2; exit 2 ;;
 esac
 AMINO_MODEL_PATH="$(realpath -m "${AMINO_MODEL_PATH}")"
 
-# Run directories are separated by mode, and by prior checkpoint in amino_prior mode.
-RUN_TAG="${MODE}"
+# The AminoPrior files must exist before a run starts.
 if [[ "${MODE}" == "amino_prior" ]]; then
-  RUN_TAG="amino_prior_${AMINO_MODEL}"
   for required in "${AMINO_MODEL_PATH}" "${AMINO_MODEL_PY}"; do
     if [[ ! -f "${required}" ]]; then
-      printf 'Amino-prior file not found: %s\n' "${required}" >&2
+      printf 'AminoPrior file not found: %s\n' "${required}" >&2
       exit 2
     fi
   done

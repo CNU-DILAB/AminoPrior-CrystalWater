@@ -11,4 +11,4 @@ force field.
 - split into 94,521 training, 5,250 validation and 5,250 test records
 
 The record files are not yet included in this repository. The pretrained weights obtained from
-them are in `tools/amino_prior/amino_model_md.pt`.
+them are in `tools/AminoPrior/amino_model_md.pt`.

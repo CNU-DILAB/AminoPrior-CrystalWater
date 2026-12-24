@@ -39,10 +39,10 @@ and train for one epoch into a separate output folder:
 python3 scripts/prepare_dataset.py --source-root split_pdbs_small --output-root data/prepared_trial
 
 export DATA_ROOT=data/prepared_trial OUT_ROOT=outputs_trial
-SCORE_EPOCHS=1 CONFIDENCE_EPOCHS=1 MODE=original    scripts/train_superwater.sh
-MODE=original    scripts/evaluate_superwater.sh
-SCORE_EPOCHS=1 CONFIDENCE_EPOCHS=1 MODE=amino_prior scripts/train_superwater.sh
-MODE=amino_prior scripts/evaluate_superwater.sh
+SCORE_EPOCHS=1 CONFIDENCE_EPOCHS=1 MODE=baseline   scripts/train_superwater.sh
+MODE=baseline   scripts/evaluate_superwater.sh
+SCORE_EPOCHS=1 CONFIDENCE_EPOCHS=1 MODE=aminoprior scripts/train_superwater.sh
+MODE=aminoprior scripts/evaluate_superwater.sh
 unset DATA_ROOT OUT_ROOT
 ```
 
@@ -50,21 +50,21 @@ For the other models, keep the `export` and `unset` lines and replace the four l
 
 ```bash
 # WatGNN
-EPOCHS=1 MODE=original    scripts/train_watgnn.sh
-MODE=original    scripts/evaluate_watgnn.sh
-EPOCHS=1 MODE=amino_prior scripts/train_watgnn.sh
-MODE=amino_prior scripts/evaluate_watgnn.sh
+EPOCHS=1 MODE=baseline   scripts/train_watgnn.sh
+MODE=baseline   scripts/evaluate_watgnn.sh
+EPOCHS=1 MODE=aminoprior scripts/train_watgnn.sh
+MODE=aminoprior scripts/evaluate_watgnn.sh
 
 # WaterFlow (one command runs training and evaluation)
-EPOCHS=1 CONFIDENCE_EPOCHS=1 BATCH_SIZE=2 CONFIDENCE_BATCH_SIZE=2 MODE=original    scripts/train_waterflow.sh --stage all
-EPOCHS=1 CONFIDENCE_EPOCHS=1 BATCH_SIZE=2 CONFIDENCE_BATCH_SIZE=2 MODE=amino_prior scripts/train_waterflow.sh --stage all
+EPOCHS=1 CONFIDENCE_EPOCHS=1 BATCH_SIZE=2 CONFIDENCE_BATCH_SIZE=2 MODE=baseline   scripts/train_waterflow.sh --stage all
+EPOCHS=1 CONFIDENCE_EPOCHS=1 BATCH_SIZE=2 CONFIDENCE_BATCH_SIZE=2 MODE=aminoprior scripts/train_waterflow.sh --stage all
 ```
 
 The trial only shows that the pipeline runs; its metrics mean nothing. Keep trial and real runs
 in different output folders, because later stages reuse cached files of earlier ones. Delete
 `data/prepared_trial/` and `outputs_trial/` afterwards.
 
-`MODE=original scripts/...` is ordinary shell syntax: a setting written in front of a command
+`MODE=baseline scripts/...` is ordinary shell syntax: a setting written in front of a command
 applies to that command only.
 
 ## Model details
@@ -72,43 +72,43 @@ applies to that command only.
 ### SuperWater
 
 ```bash
-MODE=original    scripts/train_superwater.sh     # ESM-2 embeddings, score model, confidence model
-MODE=original    scripts/evaluate_superwater.sh  # test-set sampling, clustering, metrics
+MODE=baseline   scripts/train_superwater.sh     # ESM-2 embeddings, score model, confidence model
+MODE=baseline   scripts/evaluate_superwater.sh  # test-set sampling, clustering, metrics
 
-MODE=amino_prior scripts/train_superwater.sh
-MODE=amino_prior scripts/evaluate_superwater.sh
+MODE=aminoprior scripts/train_superwater.sh
+MODE=aminoprior scripts/evaluate_superwater.sh
 ```
 
 - Settings: all-atom model, hydrogens removed, 20 reverse-diffusion steps, 15 water samples per
   residue, 300 score-model epochs and 50 confidence-model epochs (`SCORE_EPOCHS`, `CONFIDENCE_EPOCHS`).
 - The score model is trained with the denoising objective, which does not use the starting
   positions. `MODE` therefore changes (i) where sampling starts and (ii) the samples on which the
-  confidence model is trained. To reuse one score model for both modes, pass
-  `SCORE_MODEL_DIR=outputs/superwater_original/models/water_score` to both scripts of the second run.
+  confidence model is trained. To reuse one score model for both pipelines, pass
+  `SCORE_MODEL_DIR=outputs/superwater_baseline/models/water_score` to both scripts of the second run.
 - `CAPS="0.05 0.1"` lists the confidence cutoffs evaluated; one metrics file is written per
   cutoff. The cutoff is post-processing only.
 - Training needs a CUDA GPU (the upstream validation loop does not run on CPU) and
   torch-geometric 2.6, as pinned in `requirements-superwater.txt`; version 2.8 fails at start-up.
 - Sampling places 15 waters per residue in one graph, so GPU memory grows with protein size.
-  In a small test, `amino_prior` sampling exceeded a 20 GB limit on structures that `original`
-  sampled within it.
+  In a small test, AminoPrior-based sampling exceeded a 20 GB limit on structures that the
+  baseline sampled within it.
 
 ### WatGNN
 
 ```bash
-MODE=original    scripts/train_watgnn.sh
-MODE=original    scripts/evaluate_watgnn.sh   # evaluates best.pt (lowest validation loss)
+MODE=baseline   scripts/train_watgnn.sh
+MODE=baseline   scripts/evaluate_watgnn.sh   # evaluates best.pt (lowest validation loss)
 
-MODE=amino_prior scripts/train_watgnn.sh
-MODE=amino_prior scripts/evaluate_watgnn.sh
+MODE=aminoprior scripts/train_watgnn.sh
+MODE=aminoprior scripts/evaluate_watgnn.sh
 ```
 
 `PROBES` sets the number of probes and must be the same for training and evaluation:
 
-| `PROBES` | `MODE=original` | `MODE=amino_prior` |
+| `PROBES` | `MODE=baseline` | `MODE=aminoprior` |
 |---|---|---|
-| `per_residue` (default) | four grid probes per residue, taken at evenly spaced indices of the residue's grid probes | the four highest-scoring prior positions per residue |
-| `per_atom` | upstream WatGNN grid: four probes per polar atom | the same number of probes per residue as the grid, filled with the highest-scoring prior positions |
+| `per_residue` (default) | four grid probes per residue, taken at evenly spaced indices of the residue's grid probes | the four highest-scoring AminoPrior positions per residue |
+| `per_atom` | upstream WatGNN grid: four probes per polar atom | the same number of probes per residue as the grid, filled with the highest-scoring AminoPrior positions |
 
 - Defaults: 150 epochs, batch size 1, seed 42, Adam (lr 0.001), exponential decay 0.99 per epoch,
   early-stopping patience 30. Override with `EPOCHS`, `BATCH_SIZE`, `SEED`, `EARLY_STOP_PATIENCE`.
@@ -120,15 +120,15 @@ MODE=amino_prior scripts/evaluate_watgnn.sh
 
 <a id="label-rule"></a>
 **Label rule.** Grid probes keep the upstream WatGNN labels, which are defined per atom grid cell.
-Prior and Gaussian probes are not tied to a grid cell, so they are labelled by distance instead:
+AminoPrior and Gaussian probes are not tied to a grid cell, so they are labelled by distance instead:
 a probe is positive if its nearest reference water is within 2.5 A
 (`AMINO_PRIOR_LABEL_CUTOFF`, `RANDOM_PROBE_LABEL_CUTOFF`), and the water-water channel is empty.
 
 ### WaterFlow
 
 ```bash
-MODE=original    scripts/train_waterflow.sh --stage all   # prepare, ESM3 embeddings, flow, candidates, confidence, evaluate
-MODE=amino_prior scripts/train_waterflow.sh --stage all
+MODE=baseline   scripts/train_waterflow.sh --stage all   # prepare, ESM3 embeddings, flow, candidates, confidence, evaluate
+MODE=aminoprior scripts/train_waterflow.sh --stage all
 ```
 
 - Without `--stage all` the pipeline stops after confidence training; `scripts/evaluate_waterflow.sh`
@@ -141,12 +141,12 @@ MODE=amino_prior scripts/train_waterflow.sh --stage all
   To train it with a 2.5 A binary target instead, on the same flow model and candidates:
 
   ```bash
-  MODE=original scripts/retrain_waterflow_confidence.sh
-  MODE=original RUN_DIR=outputs/waterflow_original_confidence2p5_hard scripts/evaluate_waterflow.sh
+  MODE=baseline scripts/retrain_waterflow_confidence.sh
+  MODE=baseline RUN_DIR=outputs/waterflow_baseline_confidence2p5_hard scripts/evaluate_waterflow.sh
   ```
 
-  and likewise for `MODE=amino_prior`. `ACCEPT_RADIUS` and `LABEL_MODE=hard|soft` change the target.
-- `--sampling-strategy scaled_gaussian` (with `MODE=original`) is a control that starts the flow
+  and likewise for `MODE=aminoprior`. `ACCEPT_RADIUS` and `LABEL_MODE=hard|soft` change the target.
+- `--sampling-strategy scaled_gaussian` (with `MODE=baseline`) is a control that starts the flow
   from a Gaussian scaled to the protein instead of `uniform_ball`.
 - The metrics are reported for all structures (`all`) and for the structures with at least one
   reference water (`common_with_water`).
@@ -197,9 +197,9 @@ pip install -r requirements-superwater.txt
 |---|---|
 | `Dataset not found at ... (expected a manifests/ directory)` | The prepared dataset is missing. Run `scripts/prepare_dataset.py` (see the README) or point `DATA_ROOT` at it. |
 | `Checkpoint not found: ...` | Evaluation was started before training finished, or with a different `MODE` / `AMINO_MODEL` / `OUT_ROOT` than training. |
-| `MODE must be "original" or "amino_prior"` | Typing error in `MODE`. |
-| `Permission denied` when starting a script | The script lost its executable flag. Run it through bash, for example `MODE=original bash scripts/train_superwater.sh`. |
-| `Amino-prior file not found: ...` | `tools/amino_prior/amino_model_md.pt` or `amino_model.py` is missing, or `AMINO_MODEL_PATH` points elsewhere. |
+| `MODE must be "baseline" or "aminoprior"` | Typing error in `MODE`. |
+| `Permission denied` when starting a script | The script lost its executable flag. Run it through bash, for example `MODE=baseline bash scripts/train_superwater.sh`. |
+| `AminoPrior file not found: ...` | `tools/AminoPrior/amino_model_md.pt` or `amino_model.py` is missing, or `AMINO_MODEL_PATH` points elsewhere. |
 | pip cannot reach `data.dgl.ai` while installing WatGNN | The DGL wheel index is unavailable. Use the CPU build as described in `requirements-watgnn.txt`. |
 | DGL reports that CUDA is not enabled | The CPU build of DGL is installed. Run WatGNN with `DEVICE=cpu`, or install the CUDA build. |
 | `GLIBC_2.32' not found (required by .../torch_scatter/...)` | The prebuilt PyG extensions do not match the system. Build them from source (Installation notes, WaterFlow). |
@@ -218,16 +218,16 @@ data/                     dataset description and ID lists; prepared data goes t
 results/                  per-protein results of the paper and their summary
 scripts/                  one script per step (prepare data, train, evaluate, summarize results)
 tools/                    model code
-  amino_prior/
+  AminoPrior/
     amino_model.py        AminoPrior network definition
     amino_model_md.pt     AminoPrior weights, trained on MD hydration data
   common_metrics/         matching and precision / recall / F1 shared by all three models
-  superwater/source/      SuperWater package with the amino-prior option
-  superwater/evaluate_red30_native.py   metrics for SuperWater predictions
-  watgnn_upstream/        WatGNN modules with the amino-prior option
+  superwater/source/      SuperWater package with the AminoPrior option
+  superwater/evaluate_predictions.py    metrics for SuperWater predictions
+  watgnn_upstream/        WatGNN modules with the AminoPrior option
   watgnn_native/          WatGNN training / evaluation wrapper for this dataset
   waterflow/WaterFlow-main/   WaterFlow source tree (four patched files, see below)
-  waterflow_native/       WaterFlow pipeline, amino-prior adapter and evaluation
+  waterflow_native/       WaterFlow pipeline, AminoPrior adapter and evaluation
 requirements-*.txt        one pinned environment per model
 ```
 
@@ -251,20 +251,28 @@ Reference waters are water oxygens with a B-factor below 40 in all three models.
 SuperWater and WaterFlow read them from `superwater_shared/`; WatGNN applies the same cutoff when it
 reads `watgnn.pdb`. Structures without any reference water are not used for training.
 
-### How the prior enters each model
+### How AminoPrior enters each model
 
-The prior scores up to 128 candidate positions around every residue and refines their
+AminoPrior scores up to 128 candidate positions around every residue and refines their
 coordinates. Each adapter keeps the highest-scoring positions per residue and hands them to the
 model as starting positions (WaterFlow draws the number it needs at random from this pool).
 
-| Model | Adapter | Use of the prior positions |
+| Model | Adapter | Use of the AminoPrior positions |
 |---|---|---|
 | SuperWater | `tools/superwater/source/src/superwater/amino_prior.py` | starting positions of the reverse diffusion, at confidence training and at inference |
 | WatGNN | `tools/watgnn_upstream/watgnn_amino_prior.py` | probe nodes of the graph, at training and at inference |
 | WaterFlow | `tools/waterflow_native/amino_prior.py` | source samples of the flow, at flow training, candidate generation and inference |
 
-With `MODE=original` the prior adapters are not called: SuperWater draws Gaussian starting
-positions, WatGNN builds its grid, and WaterFlow samples its `uniform_ball` prior, as upstream.
+With `MODE=baseline` the AminoPrior adapters are not called: SuperWater draws Gaussian starting
+positions, WatGNN builds its grid, and WaterFlow samples its `uniform_ball` distribution, as
+upstream.
+
+### Names used inside the code
+
+Inside the model code the AminoPrior option is called `amino_prior` (for example
+`--proposal_mode amino_prior` and `--probe-mode amino_prior`), and the WaterFlow pipeline calls
+the baseline `original`. The scripts translate `MODE` into these names, so they also appear in
+the files a run writes. `MODE=original` and `MODE=amino_prior` are still accepted.
 
 ### Metrics
 
@@ -283,8 +291,8 @@ cd tools
 ../.venv-waterflow/bin/python -m pytest waterflow_native/tests
 ```
 
-The tests run on CPU with small synthetic inputs. They check probe budgets and labels, that the
-prior stays frozen, and checkpoint and resume handling. One further test compares
+The tests run on CPU with small synthetic inputs. They check probe budgets and labels, that
+AminoPrior stays frozen, and checkpoint and resume handling. One further test compares
 `tools/waterflow/WaterFlow-main/` with the unmodified WaterFlow archive plus the patches in
 `tools/waterflow_native/patches/`; the archive is not part of this repository, so that test is
 skipped unless `WaterFlow-main.zip` is placed in `tools/`.

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Train WatGNN from random initialization.
 #
-#   MODE=original      probes on the upstream atom grid
-#   MODE=amino_prior   probes proposed by the frozen amino prior
+#   MODE=baseline     probes on the upstream atom grid
+#   MODE=aminoprior   probes proposed by the frozen AminoPrior
 #   MODE=random_gaussian   control: probes drawn from a Gaussian around the protein
 #
 #   PROBES=per_residue (default)  four probes per residue
